@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+
+@theme {
+  --color-paper: #f2f3ee;
+  --color-sheet: #fafaf7;
+  --color-ink: #17261c;
+  --color-moss: #2f4a35;
+  --color-fern: #4c6b52;
+  --color-sage: #a9bf9f;
+  --color-stone: #5d6f61;
+  --color-rule: #d5dbcf;
+  --color-pollen: #d4a72c;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-pollen);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-moss);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Hero site plan: linework draws itself once, then fills fade in */
+.plan-animate .plan-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: plan-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+}
+.plan-animate .plan-fill {
+  opacity: 0;
+  animation: plan-fade 0.9s ease-out 0.6s forwards;
+}
+@keyframes plan-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes plan-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .plan-animate .plan-line,
+  .plan-animate .plan-fill {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
