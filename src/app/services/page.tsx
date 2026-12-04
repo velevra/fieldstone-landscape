@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { CtaBand, PageIntro } from "@/components/ui";
-import { SERVICES } from "@/lib/data";
+import { CtaBand, Img, PageIntro, SectionLabel } from "@/components/ui";
+import { PHOTOS, SERVICES } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -16,33 +16,37 @@ const care = [
 export default function Services() {
   return (
     <>
-      <PageIntro title="Design, build and care, under one roof.">
+      <PageIntro title="Design, build and care, under one roof." label="Services" photo={PHOTOS.stoneWall}>
         <p>
           Most projects combine a few of these. We price everything as one fixed quote after a free walkthrough, so you
           never juggle separate contractors.
         </p>
       </PageIntro>
 
-      <section className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-8 sm:pb-32">
+      <section className="mx-auto max-w-[1320px] px-5 py-24 sm:px-8 sm:py-32">
         <ul className="border-t border-ink">
-          {SERVICES.map((s) => (
+          {SERVICES.map((s, i) => (
             <li
               key={s.slug}
               id={s.slug}
-              className="grid scroll-mt-28 gap-6 border-b border-rule py-12 lg:grid-cols-[1fr_1.25fr_0.9fr] lg:gap-12"
+              className="grid scroll-mt-28 gap-8 border-b border-rule py-12 md:grid-cols-[0.75fr_1.25fr] lg:grid-cols-[0.6fr_1fr_1fr] lg:gap-12"
             >
-              <div>
-                <h2 className="font-serif text-[2rem] leading-tight tracking-[-0.02em]">{s.name}</h2>
-                <p className="mt-2 text-[15px] font-medium text-moss">{s.from}</p>
+              <div className="zoom-group overflow-hidden bg-rule" style={{ aspectRatio: 4 / 3 }}>
+                <Img photo={s.photo} ratio={4 / 3} sizes="(min-width: 1024px) 22vw, (min-width: 768px) 35vw, 100vw" />
               </div>
-              <p className="text-lg leading-relaxed text-stone">{s.body}</p>
-              <ul className="space-y-2.5">
-                {s.includes.map((i) => (
-                  <li key={i} className="flex gap-3 leading-snug">
-                    <svg viewBox="0 0 16 16" className="mt-1 h-3.5 w-3.5 shrink-0 text-fern" aria-hidden="true">
-                      <path d="M2.5 8.5 6 12l7.5-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {i}
+              <div>
+                <p className="label text-clay">{String(i + 1).padStart(2, "0")}</p>
+                <h2 className="display mt-3 text-[2.4rem] leading-tight">{s.name}</h2>
+                <p className="label mt-3 text-ink">{s.from}</p>
+                <p className="mt-5 text-lg leading-relaxed text-stone">{s.body}</p>
+              </div>
+              <ul className="self-end border-t border-rule md:col-start-2 lg:col-start-auto">
+                {s.includes.map((x) => (
+                  <li key={x} className="flex items-center justify-between gap-4 border-b border-rule py-3.5 leading-snug">
+                    {x}
+                    <span aria-hidden="true" className="text-clay">
+                      +
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -52,30 +56,28 @@ export default function Services() {
       </section>
 
       <section className="bg-sheet py-24 sm:py-32">
-        <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-          <h2 className="max-w-2xl font-serif text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.04] tracking-[-0.025em]">
-            Garden care plans
-          </h2>
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+          <SectionLabel n="→">Garden care plans</SectionLabel>
+          <h2 className="display mt-6 max-w-2xl text-[clamp(2.4rem,5vw,4.4rem)] leading-[1]">Keep it the way we built it.</h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-stone">
             Prices for a typical yard up to 3,000 sq ft. Month to month, cancel anytime.
           </p>
-          <ul className="mt-14 grid gap-5 md:grid-cols-3">
+          <ul className="mt-14 grid gap-px border border-ink/15 bg-ink/15 md:grid-cols-3">
             {care.map((c) => (
-              <li
-                key={c.name}
-                className={`flex flex-col rounded-[22px] border p-8 ${c.pick ? "border-ink bg-ink text-paper" : "border-rule bg-paper"}`}
-              >
+              <li key={c.name} className={`flex flex-col p-8 sm:p-10 ${c.pick ? "bg-ink text-sheet" : "bg-sheet"}`}>
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-medium">{c.name}</h3>
-                  {c.pick && <span className="rounded-full bg-pollen px-3 py-1 text-xs font-medium text-ink">Most chosen</span>}
+                  <h3 className="label">{c.name}</h3>
+                  {c.pick && <span className="label bg-pollen px-2.5 py-1 text-ink">Most chosen</span>}
                 </div>
-                <p className="mt-6 font-serif text-5xl tracking-[-0.03em]">
+                <p className="display mt-10 text-6xl">
                   {c.price}
-                  <span className={`ml-2 font-sans text-base ${c.pick ? "text-paper/60" : "text-stone"}`}>{c.note}</span>
+                  <span className={`label ml-3 ${c.pick ? "text-sheet/60" : "text-stone"}`}>{c.note}</span>
                 </p>
-                <ul className={`mt-7 space-y-2.5 border-t pt-6 ${c.pick ? "border-paper/15 text-paper/85" : "border-rule text-ink"}`}>
-                  {c.items.map((i) => (
-                    <li key={i}>{i}</li>
+                <ul className={`mt-8 border-t ${c.pick ? "border-sheet/20 text-sheet/85" : "border-rule text-ink"}`}>
+                  {c.items.map((x) => (
+                    <li key={x} className={`border-b py-3 ${c.pick ? "border-sheet/20" : "border-rule"}`}>
+                      {x}
+                    </li>
                   ))}
                 </ul>
               </li>

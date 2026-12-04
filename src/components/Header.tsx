@@ -2,47 +2,72 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { NAV } from "@/lib/data";
+import { useEffect, useState } from "react";
+import { BUSINESS, NAV } from "@/lib/data";
 
-export function Logo({ light = false }: { light?: boolean }) {
+/* Three stacked fieldstones */
+export function Logo({ light = false, className = "" }: { light?: boolean; className?: string }) {
   return (
-    <span className={`flex items-center gap-2.5 ${light ? "text-paper" : "text-ink"}`}>
-      <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
-        <rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor" />
-        <path d="M7 21 C 11 14, 15 14, 18 18 S 24 17, 25 11" fill="none" stroke={light ? "#17261c" : "#f2f3ee"} strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="22.5" cy="9.5" r="2.4" fill="#d4a72c" />
+    <span className={`flex items-center gap-2.5 ${light ? "text-sheet" : "text-ink"} ${className}`}>
+      <svg viewBox="0 0 30 30" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+        <path d="M5 24.5c0-2.6 3.2-4 9.6-4s10.4 1.3 10.4 3.8c0 2-3.6 2.7-10 2.7S5 26.4 5 24.5Z" />
+        <path d="M8.2 17.4c-.2-2.3 2.4-3.6 6.6-3.6 4.6 0 7.4 1.2 7.3 3.4-.1 1.8-2.8 2.6-7.1 2.6-4.1 0-6.7-.8-6.8-2.4Z" />
+        <path d="M11.4 10.6c0-2 1.4-3.6 3.7-3.6 2.4 0 4 1.5 3.9 3.4-.1 1.6-1.7 2.3-3.9 2.3-2.2 0-3.7-.6-3.7-2.1Z" fill="currentColor" />
       </svg>
-      <span className="font-serif text-[22px] font-medium tracking-[-0.02em]">Fieldstone</span>
+      <span className="font-serif text-[23px] font-[420] tracking-[-0.02em]">Fieldstone</span>
     </span>
   );
 }
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const overHero = pathname === "/" && !scrolled && !open;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule/80 bg-paper/90 backdrop-blur-md">
-      <nav aria-label="Main" className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 sm:px-8">
+    <header
+      className={`sticky top-0 z-40 transition-colors duration-300 ${
+        overHero ? "border-b border-sheet/20 bg-transparent text-sheet [text-shadow:0_1px_8px_rgba(0,0,0,0.6)]" : "border-b border-rule bg-paper/95 text-ink backdrop-blur-md"
+      }`}
+    >
+      <nav aria-label="Main" className="mx-auto flex h-[76px] max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" aria-label="Fieldstone home" onClick={() => setOpen(false)}>
-          <Logo />
+          <Logo light={overHero} />
         </Link>
 
-        <div className="hidden items-center gap-9 md:flex">
+        <ul className="hidden items-center gap-10 md:flex">
           {NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              aria-current={pathname === n.href ? "page" : undefined}
-              className={`text-[15px] transition-colors ${pathname === n.href ? "text-ink" : "text-stone hover:text-ink"}`}
-            >
-              {n.label}
-            </Link>
+            <li key={n.href}>
+              <Link
+                href={n.href}
+                aria-current={pathname === n.href ? "page" : undefined}
+                className={`label border-b py-1 transition-colors ${
+                  pathname === n.href ? "border-current" : `border-transparent hover:border-current ${overHero ? "" : "opacity-80 hover:opacity-100"}`
+                }`}
+              >
+                {n.label}
+              </Link>
+            </li>
           ))}
+        </ul>
+
+        <div className="hidden items-center gap-6 md:flex">
+          <a href={BUSINESS.phoneHref} className={`label hidden lg:inline ${overHero ? "" : "opacity-80 hover:opacity-100"}`}>
+            {BUSINESS.phone}
+          </a>
           <Link
             href="/estimate"
-            className="rounded-full bg-ink px-5 py-2.5 text-[15px] font-medium text-paper transition-colors hover:bg-moss"
+            className={`label px-5 py-3.5 transition-colors ${
+              overHero ? "bg-sheet text-ink hover:bg-pollen" : "bg-ink text-sheet hover:bg-clay"
+            }`}
           >
             Free estimate
           </Link>
@@ -53,27 +78,24 @@ export default function Header() {
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full md:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center md:hidden"
         >
           <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-          <span aria-hidden="true" className="relative block h-3 w-5">
-            <span className={`absolute left-0 h-[1.5px] w-5 bg-ink transition-transform duration-300 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-            <span className={`absolute left-0 h-[1.5px] w-5 bg-ink transition-transform duration-300 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+          <span aria-hidden="true" className="relative block h-3 w-6">
+            <span className={`absolute left-0 h-[1.5px] w-6 bg-current transition-transform duration-300 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+            <span className={`absolute left-0 h-[1.5px] w-6 bg-current transition-transform duration-300 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
           </span>
         </button>
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-rule bg-paper px-5 pt-4 pb-8 md:hidden">
-          <ul className="space-y-1">
-            {NAV.map((n) => (
-              <li key={n.href}>
-                <Link
-                  href={n.href}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 font-serif text-3xl tracking-[-0.02em]"
-                >
-                  {n.label}
+        <div id="mobile-menu" className="border-t border-rule bg-paper px-5 pt-4 pb-8 text-ink md:hidden">
+          <ul>
+            {NAV.map((n, i) => (
+              <li key={n.href} className="border-b border-rule">
+                <Link href={n.href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 py-4">
+                  <span className="label text-clay">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="display text-4xl">{n.label}</span>
                 </Link>
               </li>
             ))}
@@ -81,10 +103,13 @@ export default function Header() {
           <Link
             href="/estimate"
             onClick={() => setOpen(false)}
-            className="mt-6 flex h-12 items-center justify-center rounded-full bg-ink text-[15px] font-medium text-paper"
+            className="label mt-8 flex h-12 items-center justify-center bg-ink text-sheet"
           >
             Get a free estimate
           </Link>
+          <a href={BUSINESS.phoneHref} className="label mt-4 block text-center text-stone">
+            Or call {BUSINESS.phone}
+          </a>
         </div>
       )}
     </header>

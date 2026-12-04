@@ -24,13 +24,13 @@ export default function Estimator() {
   const toggle = (id: string) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
 
   return (
-    <div className="grid overflow-hidden rounded-[22px] border border-rule bg-sheet lg:grid-cols-[1.3fr_0.7fr]">
+    <div className="grid overflow-hidden border border-ink/15 bg-sheet lg:grid-cols-[1.3fr_0.7fr]">
       <div className="p-6 sm:p-10">
         <div className="flex items-baseline justify-between gap-4">
           <label htmlFor="yard" className="text-lg font-medium">
             Yard size
           </label>
-          <output htmlFor="yard" className="font-serif text-3xl tracking-[-0.02em] tabular-nums">
+          <output htmlFor="yard" className="display text-4xl tabular-nums">
             {size.toLocaleString("en-US")} <span className="font-sans text-base text-stone">sq ft</span>
           </output>
         </div>
@@ -42,7 +42,7 @@ export default function Estimator() {
           step={250}
           value={size}
           onChange={(e) => setSize(Number(e.target.value))}
-          className="mt-5 w-full accent-[#2f4a35]"
+          className="mt-5 w-full accent-[#9c4a2c]"
         />
         <p className="mt-2 text-sm text-stone">A typical front yard is 1,000–2,000 sq ft. Front and back together is often 4,000 or more.</p>
 
@@ -54,11 +54,11 @@ export default function Estimator() {
               return (
                 <label
                   key={i.id}
-                  className={`flex cursor-pointer gap-3 rounded-2xl border p-4 transition-colors ${
-                    on ? "border-moss bg-paper" : "border-rule hover:border-sage"
+                  className={`flex cursor-pointer gap-3 border p-4 transition-colors ${
+                    on ? "border-ink bg-paper" : "border-rule hover:border-sage"
                   }`}
                 >
-                  <input type="checkbox" checked={on} onChange={() => toggle(i.id)} className="mt-1 h-4 w-4 accent-[#2f4a35]" />
+                  <input type="checkbox" checked={on} onChange={() => toggle(i.id)} className="mt-1 h-4 w-4 accent-[#9c4a2c]" />
                   <span>
                     <span className="block font-medium">{i.name}</span>
                     <span className="block text-sm text-stone">{i.note}</span>
@@ -70,27 +70,27 @@ export default function Estimator() {
         </fieldset>
       </div>
 
-      <div className="flex flex-col justify-between gap-10 bg-ink p-6 text-paper sm:p-10" aria-live="polite">
+      <div className="flex flex-col justify-between gap-10 bg-night p-6 text-sheet sm:p-10" aria-live="polite">
         <div>
-          <p className="text-sm text-paper/60">Your ballpark estimate</p>
+          <p className="label text-sheet/60">Your ballpark estimate</p>
           {chosen.length === 0 ? (
-            <p className="mt-4 text-lg text-paper/70">Pick at least one service.</p>
+            <p className="mt-4 text-lg text-sheet/70">Pick at least one service.</p>
           ) : (
             <dl className="mt-5 space-y-7">
               {once > 0 && (
                 <div>
-                  <dt className="text-sm text-paper/60">Project</dt>
-                  <dd className="mt-1 font-serif text-[2.6rem] leading-none tracking-[-0.02em] tabular-nums">
+                  <dt className="label text-sheet/60">Project</dt>
+                  <dd className="mt-1 display text-[2.8rem] leading-none tabular-nums">
                     {usd(once * 0.9)}–{usd(once * 1.15)}
                   </dd>
                 </div>
               )}
               {monthly > 0 && (
                 <div>
-                  <dt className="text-sm text-paper/60">Ongoing care</dt>
-                  <dd className="mt-1 font-serif text-[2.6rem] leading-none tracking-[-0.02em] tabular-nums">
+                  <dt className="label text-sheet/60">Ongoing care</dt>
+                  <dd className="mt-1 display text-[2.8rem] leading-none tabular-nums">
                     {usd(monthly)}
-                    <span className="ml-1 font-sans text-base text-paper/60">/ month</span>
+                    <span className="ml-1 font-sans text-base text-sheet/60">/ month</span>
                   </dd>
                 </div>
               )}
@@ -98,13 +98,13 @@ export default function Estimator() {
           )}
         </div>
         <div>
-          <p className="text-sm leading-relaxed text-paper/60">
+          <p className="text-sm leading-relaxed text-sheet/60">
             Final prices depend on slope, soil and access. We confirm everything with a fixed quote after a free
             walkthrough.
           </p>
           <a
             href="#walkthrough"
-            className="mt-5 flex h-12 items-center justify-center rounded-full bg-pollen text-[15px] font-medium text-ink transition-colors hover:bg-[#e2b947]"
+            className="mt-5 flex h-12 items-center justify-center label bg-pollen text-ink transition-colors hover:bg-sheet"
           >
             Book a free walkthrough
           </a>

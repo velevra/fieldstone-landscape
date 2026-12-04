@@ -4,28 +4,22 @@ import { Logo } from "./Header";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-paper">
-      <div className="mx-auto max-w-[1240px] px-5 pt-20 pb-10 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="bg-night text-sheet">
+      <div className="mx-auto max-w-[1320px] px-5 pt-20 pb-10 sm:px-8">
+        <div className="grid gap-12 border-b border-sheet/15 pb-16 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
           <div>
             <Logo light />
-            <p className="mt-5 max-w-xs leading-relaxed text-paper/65">
+            <p className="mt-5 max-w-xs leading-relaxed text-sheet/65">
               Landscape design, stonework and garden care across the {BUSINESS.area.replace(", CA", "")}.
             </p>
-            <Link
-              href="/estimate"
-              className="mt-7 inline-flex h-11 items-center rounded-full bg-paper px-5 text-[15px] font-medium text-ink transition-colors hover:bg-sage"
-            >
-              Get a free estimate
-            </Link>
           </div>
 
           <div>
-            <h2 className="text-sm text-paper/50">Pages</h2>
-            <ul className="mt-4 space-y-2.5">
+            <h2 className="label text-sheet/45">Pages</h2>
+            <ul className="mt-5 space-y-2.5">
               {[{ href: "/", label: "Home" }, ...NAV, { href: "/estimate", label: "Free estimate" }].map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="text-paper/85 hover:text-paper">
+                  <Link href={n.href} className="text-sheet/85 hover:text-pollen">
                     {n.label}
                   </Link>
                 </li>
@@ -34,10 +28,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="text-sm text-paper/50">Contact</h2>
-            <ul className="mt-4 space-y-2.5 text-paper/85">
+            <h2 className="label text-sheet/45">Contact</h2>
+            <ul className="mt-5 space-y-2.5 text-sheet/85">
               <li>
-                <a href={BUSINESS.phoneHref} className="hover:text-paper">
+                <a href={BUSINESS.phoneHref} className="hover:text-pollen">
                   {BUSINESS.phone}
                 </a>
               </li>
@@ -47,16 +41,25 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="text-sm text-paper/50">Where we work</h2>
-            <p className="mt-4 leading-relaxed text-paper/85">{AREAS.join(", ")}.</p>
+            <h2 className="label text-sheet/45">Where we work</h2>
+            <p className="mt-5 leading-relaxed text-sheet/85">{AREAS.join(" · ")}</p>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-paper/15 pt-6 text-sm text-paper/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 {BUSINESS.full}</p>
+        <p aria-hidden="true" className="display mt-10 text-[clamp(4.5rem,17vw,15rem)] leading-[0.8] text-sheet/[0.07] select-none">
+          Fieldstone
+        </p>
+
+        <div className="mt-8 flex flex-col gap-3 text-sm text-sheet/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © 2026 {BUSINESS.full} · Photography from{" "}
+            <a href="https://unsplash.com" className="underline underline-offset-4 hover:text-sheet">
+              Unsplash
+            </a>
+          </p>
           <p>
             Concept website designed &amp; built by{" "}
-            <a href="https://velevra.com" className="text-paper/80 underline underline-offset-4 hover:text-paper">
+            <a href="https://velevra.com" className="text-sheet/80 underline underline-offset-4 hover:text-sheet">
               Velevra
             </a>
           </p>

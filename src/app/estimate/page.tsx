@@ -12,18 +12,18 @@ export const metadata: Metadata = {
 export default function Estimate() {
   return (
     <>
-      <PageIntro title="See a price in under a minute.">
+      <PageIntro title="See a price in under a minute." label="Free estimate">
         <p>Slide to your yard size and pick what you need. When you&apos;re ready, book a free walkthrough for an exact, fixed quote.</p>
       </PageIntro>
 
-      <section className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-8 sm:pb-32">
+      <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
         <Estimator />
       </section>
 
       <section id="walkthrough" className="scroll-mt-24 border-t border-rule">
-        <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
-            <h2 className="font-serif text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.04] tracking-[-0.025em]">
+            <h2 className="display text-[clamp(2.4rem,4.6vw,4rem)] leading-[1]">
               Book a free walkthrough
             </h2>
             <p className="mt-5 max-w-sm text-lg leading-relaxed text-stone">
@@ -31,15 +31,15 @@ export default function Estimate() {
             </p>
             <dl className="mt-10 space-y-4 text-[15px]">
               <div>
-                <dt className="text-sm text-stone">Prefer to call?</dt>
+                <dt className="label text-stone">Prefer to call?</dt>
                 <dd className="mt-1">
-                  <a href={BUSINESS.phoneHref} className="font-serif text-2xl hover:text-moss">
+                  <a href={BUSINESS.phoneHref} className="display text-3xl hover:text-clay">
                     {BUSINESS.phone}
                   </a>
                 </dd>
               </div>
               <div>
-                <dt className="text-sm text-stone">Hours</dt>
+                <dt className="label text-stone">Hours</dt>
                 <dd className="mt-1">{BUSINESS.hours}</dd>
               </div>
             </dl>

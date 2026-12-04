@@ -1,18 +1,26 @@
 @import "tailwindcss";
-@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/fraunces/full.css";
+@import "@fontsource-variable/fraunces/full-italic.css";
 
+/*
+  Fieldstone palette: limestone, dry grass, olive and fired clay.
+  Token names are kept from v1 so every component picks up the new colors.
+*/
 @theme {
-  --color-paper: #f2f3ee;
-  --color-sheet: #fafaf7;
-  --color-ink: #17261c;
-  --color-moss: #2f4a35;
-  --color-fern: #4c6b52;
-  --color-sage: #a9bf9f;
-  --color-stone: #5d6f61;
-  --color-rule: #d5dbcf;
-  --color-pollen: #d4a72c;
+  --color-paper: #ede7dc;
+  --color-sheet: #f6f2ea;
+  --color-ink: #1d2018;
+  --color-moss: #4a5032;
+  --color-fern: #6a7046;
+  --color-sage: #c9c3a0;
+  --color-stone: #6a675a;
+  --color-rule: #d6cdbd;
+  --color-pollen: #d49a4c;
+  --color-clay: #9c4a2c;
+  --color-night: #171a13;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
 }
 
@@ -32,12 +40,62 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-moss);
+  outline: 2px solid var(--color-clay);
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
-/* Hero site plan: linework draws itself once, then fills fade in */
+/* Small monospaced captions, like the title block on a drawing */
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Soft, airy display serif */
+.display {
+  font-family: var(--font-serif);
+  font-weight: 340;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+  letter-spacing: -0.03em;
+}
+
+/* Photos ease up slightly on hover inside a .zoom-group */
+.zoom-group img {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.zoom-group:hover img {
+  transform: scale(1.035);
+}
+
+/* Hero photo settles in once */
+.hero-photo {
+  animation: hero-settle 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Interactive plan hotspots pulse gently until one is chosen */
+.hotspot-pulse {
+  animation: hotspot 2.4s ease-out infinite;
+}
+@keyframes hotspot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(156, 74, 44, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgba(156, 74, 44, 0);
+  }
+}
+
+/* Site plan: linework draws itself once, then fills fade in */
 .plan-animate .plan-line {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -61,6 +119,16 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .hero-photo,
+  .hotspot-pulse {
+    animation: none;
+  }
+  .zoom-group img {
+    transition: none;
+  }
+  .zoom-group:hover img {
+    transform: none;
   }
   .plan-animate .plan-line,
   .plan-animate .plan-fill {

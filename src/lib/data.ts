@@ -10,6 +10,31 @@ export const BUSINESS = {
   hours: "Mon–Fri 7am–5pm · Sat 8am–1pm",
 };
 
+/*
+  Free-license photography from Unsplash (unsplash.com/license), served from
+  Unsplash's image CDN. These are stock photos standing in for project
+  photography, since Fieldstone is a fictional business.
+*/
+export type Photo = { id: string; alt: string };
+
+export const photoUrl = (p: Photo, w: number, h?: number) =>
+  `https://images.unsplash.com/${p.id}?auto=format&fit=crop&q=72&w=${w}${h ? `&h=${h}` : ""}`;
+
+export const PHOTOS = {
+  hero: { id: "photo-1552423310-ba74b8de5e6f", alt: "A gravel path winding under old olive trees through low, layered planting" },
+  courtyard: { id: "photo-1762608675427-09ac2dbd1540", alt: "A covered terrace with outdoor sofas and tables, framed by planting" },
+  agave: { id: "photo-1781030332057-09f9f3331432", alt: "Agaves and low-water plants along a gravel path beside a house" },
+  terraces: { id: "photo-1780914071879-082812cf4971", alt: "Stepped stone terraces planted with shrubs and grasses" },
+  pool: { id: "photo-1782203601219-c772fac676dc", alt: "A pool with a paver deck, low walls and flowering planters" },
+  stoneWall: { id: "photo-1792532601734-bb65f2bad090", alt: "A dry-stacked stone wall beside tall ornamental grasses" },
+  poppies: { id: "photo-1786328577373-c31307259764", alt: "California poppies blooming among fine grey-green foliage" },
+  grasses: { id: "photo-1697197970304-8d94bd30e219", alt: "Feathery ornamental grasses catching the light" },
+  lawn: { id: "photo-1786348522216-5c03494c1569", alt: "A green lawn and gravel seating area in a planted backyard" },
+  crew: { id: "photo-1734079692160-fcbe4be6ab96", alt: "A gardener pushing a wheelbarrow across a lawn" },
+  beds: { id: "photo-1770460063079-4849ef1b876e", alt: "Raised planting beds in a sunny garden with trees behind" },
+  patio: { id: "photo-1780838446281-9394772d07a8", alt: "A round paved patio edged with a low stone wall and shrubs" },
+} satisfies Record<string, Photo>;
+
 export const NAV = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Our work" },
@@ -23,11 +48,13 @@ export type Service = {
   body: string;
   includes: string[];
   from: string;
+  photo: Photo;
 };
 
 export const SERVICES: Service[] = [
   {
     slug: "design",
+    photo: PHOTOS.beds,
     name: "Landscape design",
     short: "A plan drawn for your yard, your sun and your water bill.",
     body: "We measure, photograph and study how you use the space, then draw a full plan: planting, paths, patios, lighting and irrigation. You see it before anything is dug.",
@@ -36,6 +63,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "hardscape",
+    photo: PHOTOS.patio,
     name: "Stone & hardscape",
     short: "Patios, paths, steps and low walls in flagstone or pavers.",
     body: "Properly compacted bases, clean joints and edges that stay straight. We work in natural flagstone, concrete pavers, decomposed granite and stacked stone.",
@@ -44,6 +72,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "planting",
+    photo: PHOTOS.poppies,
     name: "Planting & gardens",
     short: "Native and drought-tolerant gardens that look good in August.",
     body: "Layered plantings chosen for the Valley's heat and clay soil: sages, grasses, manzanita and fruit trees, mulched and set up to thrive with little water.",
@@ -52,6 +81,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "irrigation",
+    photo: PHOTOS.grasses,
     name: "Irrigation",
     short: "Drip systems and smart controllers that water only what needs it.",
     body: "We convert thirsty spray systems to drip, fix leaks and pressure problems, and install weather-aware controllers that skip watering when it rains.",
@@ -60,6 +90,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "lawn",
+    photo: PHOTOS.lawn,
     name: "Lawn & sod",
     short: "Fresh sod, or a smaller lawn that's easier to keep green.",
     body: "Old lawn removed, grade corrected and soil prepped before new sod goes down. Many clients choose a smaller lawn framed by planting to cut water use.",
@@ -68,6 +99,7 @@ export const SERVICES: Service[] = [
   },
   {
     slug: "care",
+    photo: PHOTOS.crew,
     name: "Garden care",
     short: "Weekly or monthly care so it stays the way we built it.",
     body: "The same small crew every visit. Mowing, edging, pruning, weeding and irrigation checks, with a note after each visit telling you what we did.",
@@ -85,6 +117,7 @@ export type Project = {
   weeks: string;
   summary: string;
   features: string[];
+  photo: Photo;
   plan: PlanConfig;
 };
 
@@ -107,6 +140,7 @@ export type PlanConfig = {
 export const PROJECTS: Project[] = [
   {
     slug: "encino-courtyard",
+    photo: PHOTOS.courtyard,
     title: "A shaded courtyard for long dinners",
     place: "Encino",
     scope: "Design · Hardscape · Planting",
@@ -131,6 +165,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "sherman-oaks-front",
+    photo: PHOTOS.agave,
     title: "A front yard that stopped drinking",
     place: "Sherman Oaks",
     scope: "Design · Lawn removal · Planting",
@@ -153,6 +188,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "studio-city-terraces",
+    photo: PHOTOS.terraces,
     title: "Terracing a steep hillside",
     place: "Studio City",
     scope: "Hardscape · Irrigation · Planting",
@@ -179,6 +215,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "tarzana-pool-garden",
+    photo: PHOTOS.pool,
     title: "A planted frame for an old pool",
     place: "Tarzana",
     scope: "Design · Hardscape · Planting",
